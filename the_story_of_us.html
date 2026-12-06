@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21152f">
+<title>THE STORY OF US ♡</title>
+<style>
+:root{--bg:#171326;--panel:rgba(255,255,255,.09);--pink:#ff9bc8;--lilac:#c7a6ff;--cream:#fff2e8;--muted:#c9bdd5}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(circle at 20% 10%,#57335f 0,transparent 35%),radial-gradient(circle at 85% 30%,#3b356b 0,transparent 32%),linear-gradient(145deg,#171326,#241a36 55%,#111827);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff 50%,transparent 55%),radial-gradient(1px 1px at 90px 80px,#ffd5ea 50%,transparent 55%),radial-gradient(1px 1px at 150px 20px,#fff 50%,transparent 55%);background-size:190px 130px}
+.wrap{width:min(920px,92%);margin:auto;padding:22px 0 50px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.brand{color:var(--pink);font-weight:bold}.stats{display:flex;gap:12px;flex-wrap:wrap}
+.progress{height:5px;background:#ffffff20;border-radius:20px;margin:18px 0 26px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--lilac));transition:width .5s}
+.card{background:var(--panel);border:1px solid #ffffff22;border-radius:24px;padding:clamp(22px,5vw,46px);backdrop-filter:blur(12px);box-shadow:0 20px 70px #08051066;min-height:430px}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.02;margin:14px 0;color:#ffe8f3;text-shadow:0 0 25px #ff8fc955}
+h2{font-size:clamp(26px,5vw,40px);margin:10px 0 18px;color:#ffe5f1}
+p{font-size:18px;line-height:1.75;color:#f4eaf3;white-space:pre-line}
+.small{font:13px Arial,sans-serif;color:var(--muted);line-height:1.6}
+.scene-art{font-size:clamp(54px,10vw,90px);text-align:center;margin:15px 0 24px;filter:drop-shadow(0 0 20px #ff9bc866)}
+.choices{display:grid;gap:12px;margin-top:26px}
+button{border:1px solid #ffb8d766;background:linear-gradient(110deg,#ff9bc82b,#c7a6ff24);color:#fff3fa;border-radius:14px;padding:15px 18px;font:16px Arial,sans-serif;text-align:left;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);border-color:var(--pink);background:linear-gradient(110deg,#ff9bc84c,#c7a6ff42)}
+button:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+button.primary{background:linear-gradient(110deg,#d66da4,#8e70c9);border:0;text-align:center;font-weight:bold}
+input{width:100%;padding:15px;border-radius:12px;border:1px solid #ffffff44;background:#100d1c;color:white;font-size:17px;margin-top:12px}
+.notice{border-left:3px solid var(--pink);padding:10px 15px;background:#ffffff0b;border-radius:0 12px 12px 0;color:#f9ddea;line-height:1.6;margin:20px 0}
+.footer{text-align:center;color:#b9a9c5;font:12px Arial,sans-serif;margin-top:18px}
+.hidden{display:none!important}.pill{display:inline-block;border:1px solid #ffb8d766;border-radius:99px;padding:7px 12px;margin:4px;color:#ffd9eb;font:12px Arial,sans-serif}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff0f8;color:#47243b;padding:12px 18px;border-radius:99px;font:14px Arial,sans-serif;opacity:0;transition:.3s;pointer-events:none}
+#toast.show{opacity:1}
+@media(max-width:600px){.top{align-items:flex-start;flex-direction:column}.card{min-height:0}p{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">✦ THE STORY OF US</div><div class="stats"><span id="chapterLabel">ПУТЕШЕСТВИЕ</span><span>♡ <b id="hearts">0</b></span><span>✧ <b id="items">0</b>/3</span></div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <main class="card" id="game"></main>
+  <div class="footer">СОЗДАНО С ЛЮБОВЬЮ · ONLY OUR LITTLE UNIVERSE ♡</div>
+</div>
+<div id="toast"></div>
+<script>
+// =====================================================
+// НАСТРОЙКА ПОД ВАС ДВОИХ — МЕНЯЙ ТЕКСТ В ЭТОМ БЛОКЕ
+// =====================================================
+const CONFIG = {
+  herName: "я",
+  hisName: "Даня",
+  anniversary: "1 год вместе",
+  meeting: "Всё началось совершенно случайно...Я оставляла свой Telegram под видео в TikTok в надежде найти хотя бы друзей. И в один вечер мне написал ты. Мы начали общаться, узнавать друг друга, и всего через пару дней наше знакомство переросло в что-то большое, а именно - отношения. Тогда я еще не знала, что одно обычное сообщение станет началом такой важной для меня истории ♡",
+  firstMemory: "Наша первая встреча в реальной жизни...Лето, когда я наконец смогла увидеть тебя не через экран телефона, а рядом с тобой. Это был особенный момент, который навсегда останется в моей памяти. После всех переписок и ожидания я наконец оказалась рядом с человеком, который стал таким дорогим моему сердцу ♡",
+  favoriteGame: "Minecraft - наш маленький мир, в котором мы вместе строим, исследуем новые места, выживаем и создаем свои воспоминая. И пусть это всего лишь пиксельный мир, для меня он особенный, потому что в нем есть ты. Мне не так важно, что именно мы будем строить или куда отправимся. Главное - что мы делаем это вместе ♡",
+  secretWord: "любовь", // ответ на загадку в главе 3 — можно поменять
+  finalLetter: `Мой любимый!
+
+Сегодня мы отмечаем целый год нашей истории. За это время у нас появилось столько воспоминаний, шуток, разговоров и маленьких моментов, которые дороги мне.
+
+Даже если между нами расстояние, ты всё равно занимаешь особенное место в моём сердце. Спасибо тебе за этот год, за твоё тепло и за то, что наша история продолжается.
+
+Я хочу, чтобы впереди у нас было ещё много глав — уже не только на экране, но и рядом друг с другом.
+
+Я люблю тебя. С нашей годовщиной! ♡
+
+Твоя ${"любимая"}`
+};
+// =====================================================
+
+const scenes = [
+{chapter:"ПРОЛОГ",art:"🌌",tag:"ГЛАВА 0 · ПРИГЛАШЕНИЕ",title:"Однажды во Вселенной…",
+text:`Где-то среди миллионов звёзд существовали две отдельные маленькие вселенные.
+
+Они жили своей жизнью, пока однажды их пути не пересеклись.
+
+С этого момента началась история, которую нельзя было найти ни в одной книге.
+
+Сегодня тебе предстоит пройти её ещё раз — вспомнить важные моменты, разгадать несколько тайн и найти самое главное сокровище.
+
+Готов отправиться в путешествие?`,
+choices:[["Начать наше приключение ✨","meet"],["Мне нужна ещё одна подсказка 🌙","hint"]]},
+{chapter:"ПРОЛОГ",art:"💫",tag:"ПЕРВАЯ ВСТРЕЧА",title:"Две маленькие вселенные",
+text:`У каждой истории есть начало.
+
+Ваша началась так:
+${CONFIG.meeting}
+
+Попробуй представить тот самый момент. Тогда вы ещё не знали, сколько всего вас ждёт впереди.
+
+Как думаешь, что делает случайную встречу особенной?`,
+choices:[["То, что после неё появляется целая история","memory"],["То, что она меняет привычный мир","memory"],["То, что однажды хочется пережить её снова","memory"]]},
+{chapter:"ГЛАВА 1",art:"🪐",tag:"ПУТЬ ВОСПОМИНАНИЙ",title:"Планета первых моментов",
+text:`Добро пожаловать на первую планету.
+
+Здесь хранятся маленькие детали, из которых складывается большая история.
+
+На стене светится надпись: «Самые важные воспоминания не всегда самые громкие».
+
+Первый ориентир — момент, который хочется сохранить навсегда:
+${CONFIG.firstMemory}`,
+choices:[["Сохранить это воспоминание в сердце ♡","quiz"],["Осмотреть планету внимательнее 🔎","planet"]]},
+{chapter:"ГЛАВА 1",art:"🔭",tag:"МИНИ-ИСПЫТАНИЕ",title:"Проверка памяти",
+text:`Перед тобой три звёздных портала. Только один ведёт дальше.
+
+Вопрос: что из этого лучше всего описывает вашу историю?`,
+quiz:true,question:"Выбери самый подходящий ответ:",answers:["История, в которой важны даже мелочи","Случайный набор совпадений","Приключение без продолжения"],correct:0,next:"game"},
+{chapter:"ГЛАВА 2",art:"🎮",tag:"МИР ОБЩИХ ПРИКЛЮЧЕНИЙ",title:"Портал в игровой мир",
+text:`Портал перенёс тебя в знакомый мир.
+
+На горизонте виднеется место, где можно строить, исследовать и создавать собственные истории.
+
+Здесь появляется подсказка: «Иногда самое ценное — не победа, а тот, с кем ты играешь».
+
+Вспомни вашу любимую игру: ${CONFIG.favoriteGame}`,
+choices:[["Построить здесь маленький дом для двоих 🏡","build"],["Отправиться исследовать неизвестное 🗺️","explore"],["Остаться и вспомнить смешные моменты 😂","fun"]]},
+{chapter:"ГЛАВА 2",art:"🏡",tag:"СЕКРЕТНОЕ МЕСТО",title:"Дом, который всегда с вами",
+text:`Ты находишь небольшой домик. Внутри — три пустые полки.
+
+На первой можно оставить смешной момент, на второй — тёплое воспоминание, на третьей — мечту о будущем.
+
+Не обязательно находиться в одном месте, чтобы создавать что-то общее.`,
+choices:[["Оставить здесь обещание чаще радовать друг друга","key"],["Оставить здесь мечту о будущей встрече","key"],["Оставить здесь наше любимое воспоминание","key"]]},
+{chapter:"ГЛАВА 3",art:"🗝️",tag:"ТАЙНАЯ КОМНАТА",title:"Дверь с секретным кодом",
+text:`Перед тобой закрытая дверь. На ней написано:
+
+«Это слово нельзя купить, нельзя потрогать, но именно оно может соединить две далёкие вселенные».
+
+Введи секретное слово, чтобы открыть дверь.`,
+puzzle:true},
+{chapter:"ГЛАВА 3",art:"🌠",tag:"ЗВЁЗДНЫЙ ВЫБОР",title:"Три пути",
+text:`За дверью находятся три дороги.
+
+Первая ведёт к прошлому, вторая — к настоящему, третья — к будущему.
+
+Но все они принадлежат одной истории.`,
+choices:[["Вернуться к самому началу","past"],["Остаться в сегодняшнем дне","present"],["Посмотреть, что ждёт впереди","future"]]},
+{chapter:"ГЛАВА 4",art:"🌙",tag:"БУДУЩЕЕ",title:"Место, где сбываются мечты",
+text:`Ты оказываешься под огромным звёздным небом.
+
+Перед тобой появляется карта будущего. На ней пока нет точных дат и маршрутов, но есть место для желаний.
+
+Выбери, что хочется добавить в вашу общую карту.`,
+choices:[["Наконец-то встретиться и крепко обняться","wish"],["Провести целый день вместе без спешки","wish"],["Создать ещё тысячу общих воспоминаний","wish"]]},
+{chapter:"ФИНАЛ",art:"💗",tag:"ПОСЛЕДНЯЯ ГЛАВА",title:"Самое главное сокровище",
+text:`Ты прошёл через планеты, порталы, воспоминания и загадки.
+
+Но в конце путешествия не оказалось сундука с золотом или короны.
+
+Вместо этого ты нашёл кое-что гораздо важнее — историю, которая принадлежит только вам двоим.
+
+${CONFIG.finalLetter}`,
+ending:true}
+];
+
+let index=0, hearts=0, collected=0, visited=new Set(), route=[];
+const game=document.getElementById("game");
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
+function update(){document.getElementById("hearts").textContent=hearts;document.getElementById("items").textContent=collected;document.getElementById("chapterLabel").textContent=scenes[index].chapter;document.getElementById("bar").style.width=((index)/(scenes.length-1)*100)+"%"}
+function go(id){route.push(id);if(id==="hint"){toast("Подсказка: здесь всё начинается с вашей истории ♡");index=1;render();return}
+ if(id==="quiz"){index=3;render();return}
+ if(id==="memory"){index=2;render();return}
+ if(id==="planet"){collected++;toast("Найден первый звёздный сувенир ✧");index=3;render();return}
+ if(id==="game"){index=4;render();return}
+ if(["build","explore","fun"].includes(id)){hearts++;collected=Math.min(3,collected+1);toast("Получено достижение: «Общий мир» ♡");index=5;render();return}
+ if(id==="key"){hearts++;index=6;render();return}
+ if(id==="past"||id==="present"||id==="future"){hearts++;index=8;render();return}
+ if(id==="wish"){index=9;render();return}
+ if(id==="wishDone"){index=9;render();return}
+ const map={meet:1,quiz:3};index=map[id]??index+1;render();
+}
+function render(){update();const s=scenes[index];let html=`<div class="eyebrow">${s.tag}</div><div class="scene-art">${s.art}</div><h2>${s.title}</h2><p>${s.text}</p>`;
+ if(s.quiz){html+=`<div class="notice">${s.question}</div><div class="choices">${s.answers.map((a,i)=>`<button onclick="answer(${i})">${a}</button>`).join("")}</div>`}
+ else if(s.puzzle){html+=`<input id="code" placeholder="Введи секретное слово..." autocomplete="off"><div class="choices"><button class="primary" onclick="checkCode()">Открыть дверь ✨</button></div><div class="small">Подсказка: самое важное чувство между двумя людьми.</div>`}
+ else if(s.ending){html+=`<div class="notice">♡ ${CONFIG.anniversary} · ${CONFIG.herName} + ${CONFIG.hisName} ♡</div><div class="choices"><button class="primary" onclick="restart()">Пройти путешествие ещё раз ↻</button></div><div class="small">Ты собрал ${collected} звёздных сувениров и ${hearts} сердечек.</div>`}
+ else{html+=`<div class="choices">${s.choices.map(([label,id])=>`<button onclick="go('${id}')">${label}</button>`).join("")}</div>`}
+ game.innerHTML=html;window.scrollTo({top:0,behavior:"smooth"});}
+function answer(n){if(n===0){hearts++;toast("Верно! Ты открыл звёздный портал ✨")}else{toast("Портал всё равно пропускает тебя — попробуй ещё раз вспомнить вашу историю ♡")}index=4;render()}
+function checkCode(){const v=(document.getElementById("code").value||"").trim().toLowerCase();if(v===CONFIG.secretWord.toLowerCase()){collected++;hearts++;toast("Секретная дверь открыта! ✧");index=7;render()}else{toast("Пока не получилось. Попробуй ещё раз ♡")}}
+function restart(){index=0;hearts=0;collected=0;route=[];render()}
+render();
+</script>
+</body>
+</html>
